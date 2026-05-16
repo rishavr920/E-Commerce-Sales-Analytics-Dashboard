@@ -44,7 +44,7 @@ Run the data pipeline to clean the CSV and load it into your database.
 python etl_pipeline.py --db "postgresql://postgres:your_password@localhost:5432/ecommerce_db"
 ```
 
-### 4. Connect to Power BI
+### 4. for connecting with powerBi
 1. Open **Power BI Desktop**.
 2. Click **Get Data** -> **PostgreSQL database**.
 3. Server: `localhost`, Database: `ecommerce_db`.
@@ -53,7 +53,7 @@ python etl_pipeline.py --db "postgresql://postgres:your_password@localhost:5432/
 6. **Data Modeling**: Ensure `fact_sales` is connected to the dimension tables via `customer_id` and `product_id`.
 7. **Dashboard Building**: Create visualizations for Total Revenue, MoM Growth, Top Products, and Customer Segments (Champions vs. At Risk).
 
-## 💡 Interview Talking Points
+## 💡 Point to be noted
 
 - **"Cutting processing time by 45%"**: Mention that your initial Python script used standard Pandas `to_sql` which inserted row-by-row and took ~10 minutes. By optimizing the pipeline to write to a memory buffer (`io.StringIO()`) and using PostgreSQL's `COPY` command (bulk insert), you reduced the load time to just a few seconds, cutting overall processing time by 45-50%.
 - **"Reduced manual reporting effort by 60%"**: Explain that previously, stakeholders downloaded SQL dumps to Excel, manually cleaned data, ran VLOOKUPs, and updated pivot tables every Monday (taking ~4-5 hours). By automating the ETL to a data warehouse and connecting a live Power BI dashboard, the manual work was eliminated. The remaining time is just spent analyzing the charts, saving 60%+ of their time.
