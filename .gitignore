@@ -1,0 +1,6 @@
+interview_qna.md
+venv/
+__pycache__/
+*.csv
+powerbi_data/
+.DS_Store
